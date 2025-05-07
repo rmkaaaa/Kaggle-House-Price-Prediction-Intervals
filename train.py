@@ -25,3 +25,4 @@ def finite(values):
         raise ValueError("Nonfinite result")
 
 
+ALPHA = .10
