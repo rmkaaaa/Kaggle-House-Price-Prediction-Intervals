@@ -32,3 +32,4 @@ def features(df):
     date = pd.to_datetime(df.sale_date)
     x = df.select_dtypes("number").drop(columns=["id", "sale_price"], errors="ignore")
     x["month"] = date.dt.year * 12 + date.dt.month
+    x["age"] = date.dt.year - df.year_built
