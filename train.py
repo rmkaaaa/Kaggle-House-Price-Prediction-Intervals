@@ -33,3 +33,5 @@ def features(df):
     x = df.select_dtypes("number").drop(columns=["id", "sale_price"], errors="ignore")
     x["month"] = date.dt.year * 12 + date.dt.month
     x["age"] = date.dt.year - df.year_built
+    x["assessment"] = df.land_val + df.imp_val
+    return x
