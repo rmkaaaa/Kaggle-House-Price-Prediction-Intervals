@@ -35,3 +35,9 @@ def features(df):
     x["age"] = date.dt.year - df.year_built
     x["assessment"] = df.land_val + df.imp_val
     return x
+
+
+def split(df):
+    rest, valid = train_test_split(df, test_size=.2, random_state=SEED)
+    train, cal = train_test_split(rest, test_size=.25, random_state=SEED)
+    return train, cal, valid
