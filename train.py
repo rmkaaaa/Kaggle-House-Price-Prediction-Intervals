@@ -41,3 +41,11 @@ def split(df):
     rest, valid = train_test_split(df, test_size=.2, random_state=SEED)
     train, cal = train_test_split(rest, test_size=.25, random_state=SEED)
     return train, cal, valid
+
+
+def radius(errors):
+    n = len(errors)
+    k = int(np.ceil((n + 1) * (1 - ALPHA)))
+    if k > n:
+        raise ValueError("Calibration set too small")
+    return np.partition(errors, k - 1)[k - 1]
