@@ -54,3 +54,8 @@ def radius(errors):
 def loss(y, lo, hi):
     misses = np.maximum(lo - y, 0) + np.maximum(y - hi, 0)
     return hi - lo + 2 / ALPHA * misses
+
+
+def score(y, lo, hi):
+    return dict(coverage=np.mean((lo <= y) & (y <= hi)),
+                width=np.mean(hi - lo), winkler=loss(y, lo, hi).mean())
