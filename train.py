@@ -49,3 +49,8 @@ def radius(errors):
     if k > n:
         raise ValueError("Calibration set too small")
     return np.partition(errors, k - 1)[k - 1]
+
+
+def loss(y, lo, hi):
+    misses = np.maximum(lo - y, 0) + np.maximum(y - hi, 0)
+    return hi - lo + 2 / ALPHA * misses
