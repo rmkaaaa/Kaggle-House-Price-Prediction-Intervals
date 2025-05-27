@@ -59,3 +59,10 @@ def loss(y, lo, hi):
 def score(y, lo, hi):
     return dict(coverage=np.mean((lo <= y) & (y <= hi)),
                 width=np.mean(hi - lo), winkler=loss(y, lo, hi).mean())
+
+
+def model(train, q=None):
+    params = {} if q is None else dict(loss="quantile", quantile=q)
+    reg = HistGradientBoostingRegressor(max_iter=155, max_leaf_nodes=31,
+                                        random_state=SEED, early_stopping=False, **params)
+    return reg.fit(features(train), np.log(train.sale_price))
