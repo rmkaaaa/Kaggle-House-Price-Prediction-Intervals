@@ -72,3 +72,7 @@ def intervals(train, cal, future):
     x, z = features(cal), features(future)
     low, high = train.sale_price.quantile([.05, .95])
     yield "constant", np.full(len(z), low), np.full(len(z), high)
+    point = model(train)
+    a, b = point.predict(x), point.predict(z)
+    r = radius(np.abs(cal.sale_price.to_numpy() - np.exp(a)))
+    yield "absolute", np.maximum(0, np.exp(b) - r), np.exp(b) + r
