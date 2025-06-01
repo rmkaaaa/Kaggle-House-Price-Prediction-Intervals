@@ -66,3 +66,9 @@ def model(train, q=None):
     reg = HistGradientBoostingRegressor(max_iter=155, max_leaf_nodes=31,
                                         random_state=SEED, early_stopping=False, **params)
     return reg.fit(features(train), np.log(train.sale_price))
+
+
+def intervals(train, cal, future):
+    x, z = features(cal), features(future)
+    low, high = train.sale_price.quantile([.05, .95])
+    yield "constant", np.full(len(z), low), np.full(len(z), high)
