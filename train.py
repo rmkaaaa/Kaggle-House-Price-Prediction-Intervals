@@ -76,3 +76,5 @@ def intervals(train, cal, future):
     a, b = point.predict(x), point.predict(z)
     r = radius(np.abs(cal.sale_price.to_numpy() - np.exp(a)))
     yield "absolute", np.maximum(0, np.exp(b) - r), np.exp(b) + r
+    r = radius(np.abs(np.log(cal.sale_price.to_numpy()) - a))
+    yield "relative", np.exp(b - r), np.exp(b + r)
