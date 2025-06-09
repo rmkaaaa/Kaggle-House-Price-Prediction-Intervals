@@ -78,3 +78,6 @@ def intervals(train, cal, future):
     yield "absolute", np.maximum(0, np.exp(b) - r), np.exp(b) + r
     r = radius(np.abs(np.log(cal.sale_price.to_numpy()) - a))
     yield "relative", np.exp(b - r), np.exp(b + r)
+    models = [model(train, q) for q in (.05, .95)]
+    lo, hi = np.sort([m.predict(z) for m in models], axis=0)
+    yield "quantiles", np.exp(lo), np.exp(hi)
