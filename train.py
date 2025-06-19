@@ -81,3 +81,7 @@ def intervals(train, cal, future):
     models = [model(train, q) for q in (.05, .95)]
     lo, hi = np.sort([m.predict(z) for m in models], axis=0)
     yield "quantiles", np.exp(lo), np.exp(hi)
+    left, right = np.sort([m.predict(x) for m in models], axis=0)
+    y = np.log(cal.sale_price.to_numpy())
+    delta = max(0, radius(np.maximum(left - y, y - right)))
+    yield "calibrated", np.exp(lo - delta), np.exp(hi + delta)
