@@ -85,3 +85,11 @@ def intervals(train, cal, future):
     y = np.log(cal.sale_price.to_numpy())
     delta = max(0, radius(np.maximum(left - y, y - right)))
     yield "calibrated", np.exp(lo - delta), np.exp(hi + delta)
+
+
+def submit(test, lo, hi):
+    sample = read("sample_submission")
+    finite(np.stack([lo, hi]))
+    if not sample.id.equals(test.id) or (lo > hi).any() or (lo < 0).any():
+        raise ValueError("Invalid intervals")
+    sample.assign(pi_lower=lo, pi_upper=hi).to_csv("submission.csv", index=False)
