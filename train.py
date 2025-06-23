@@ -93,3 +93,14 @@ def submit(test, lo, hi):
     if not sample.id.equals(test.id) or (lo > hi).any() or (lo < 0).any():
         raise ValueError("Invalid intervals")
     sample.assign(pi_lower=lo, pi_upper=hi).to_csv("submission.csv", index=False)
+
+
+def main():
+    df, test = read("dataset"), read("test")
+    unique(df.id)
+    unique(test.id)
+    train, cal, valid = split(df)
+    results = {k: score(valid.sale_price, a, b) for k, a, b in intervals(train, cal, valid)}
+    scores = pd.DataFrame(results).T
+    scores.to_csv("scores.csv")
+    print(scores, flush=True)
