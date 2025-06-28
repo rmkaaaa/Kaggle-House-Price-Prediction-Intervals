@@ -104,3 +104,9 @@ def main():
     scores = pd.DataFrame(results).T
     scores.to_csv("scores.csv")
     print(scores, flush=True)
+    best = scores.winkler.idxmin()
+    pool = pd.concat([train, valid])
+    for name, lo, hi in intervals(pool, cal, test):
+        if name == best:
+            submit(test, lo, hi)
+            break
