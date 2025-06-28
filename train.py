@@ -110,3 +110,7 @@ def main():
         if name == best:
             submit(test, lo, hi)
             break
+
+
+if __name__ == "__main__":
+    main()
