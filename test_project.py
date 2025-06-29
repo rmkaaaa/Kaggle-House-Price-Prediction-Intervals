@@ -11,3 +11,6 @@ template = t.read("sample_submission")
 class Checks(unittest.TestCase):
     def test_scores(self):
         self.assertFalse(s.isna().any().any())
+
+    def test_sale_count(self):
+        self.assertTrue(len(out)==200000)
