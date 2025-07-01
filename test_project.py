@@ -14,3 +14,6 @@ class Checks(unittest.TestCase):
 
     def test_sale_count(self):
         self.assertTrue(len(out)==200000)
+
+    def test_nonnegative_lower_prices(self):
+        self.assertTrue((out.pi_lower>=0).all())
