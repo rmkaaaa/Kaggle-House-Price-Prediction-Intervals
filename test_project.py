@@ -17,3 +17,6 @@ class Checks(unittest.TestCase):
 
     def test_nonnegative_lower_prices(self):
         self.assertTrue((out.pi_lower>=0).all())
+
+    def test_ordered_bounds(self):
+        self.assertTrue((out.pi_upper>=out.pi_lower).all())
