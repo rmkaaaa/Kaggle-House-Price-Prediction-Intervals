@@ -20,3 +20,6 @@ class Checks(unittest.TestCase):
 
     def test_ordered_bounds(self):
         self.assertTrue((out.pi_upper>=out.pi_lower).all())
+
+    def test_coverage_limits(self):
+        self.assertTrue(s.coverage.between(0,1).all())
