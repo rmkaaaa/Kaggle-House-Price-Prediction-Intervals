@@ -23,3 +23,6 @@ class Checks(unittest.TestCase):
 
     def test_coverage_limits(self):
         self.assertTrue(s.coverage.between(0,1).all())
+
+    def test_inside_interval_loss(self):
+        self.assertTrue(t.loss(5,2,8)==6)
