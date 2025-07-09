@@ -29,3 +29,6 @@ class Checks(unittest.TestCase):
 
     def test_lower_miss_penalty(self):
         self.assertTrue(t.loss(1,2,8)==26)
+
+    def test_upper_miss_penalty(self):
+        self.assertTrue(t.loss(9,2,8)==26)
