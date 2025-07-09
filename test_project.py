@@ -26,3 +26,6 @@ class Checks(unittest.TestCase):
 
     def test_inside_interval_loss(self):
         self.assertTrue(t.loss(5,2,8)==6)
+
+    def test_lower_miss_penalty(self):
+        self.assertTrue(t.loss(1,2,8)==26)
