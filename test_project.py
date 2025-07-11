@@ -32,3 +32,6 @@ class Checks(unittest.TestCase):
 
     def test_upper_miss_penalty(self):
         self.assertTrue(t.loss(9,2,8)==26)
+
+    def test_calibration_quantile(self):
+        self.assertTrue(t.radius(np.arange(19))==17)
