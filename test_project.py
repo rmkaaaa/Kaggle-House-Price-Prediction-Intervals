@@ -38,3 +38,6 @@ class Checks(unittest.TestCase):
 
     def test_width_lower_bound(self):
         self.assertTrue((s.winkler>=s.width).all())
+
+    def test_template_schema(self):
+        self.assertTrue(list(out)==list(template))
