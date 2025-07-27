@@ -14,4 +14,17 @@ Calibration raised coverage from 88.23% to 90.03%. Mean width rose from $268,000
 
 Калибровка приблизила покрытие к цели 90%. Плата за это — увеличение средней ширины на 11,8 тыс. долларов.
 
+## Reproduce
+
+Place dataset.csv, test.csv and sample_submission.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
